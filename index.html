@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulador de Café Sustentável - Agrinho 2026</title>
+    <style>
+        /* Estilização Geral (CSS) */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f1ea;
+            color: #333;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 20px;
+            background-color: #3e2723;
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            width: 100%;
+            max-width: 800px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        h1 { margin: 0; font-size: 24px; }
+        p { margin: 5px 0 0 0; }
+
+        /* Painel de Pontuação */
+        .painel-status {
+            display: flex;
+            justify-content: space-around;
+            background-color: white;
+            padding: 15px;
+            border-radius: 10px;
+            width: 100%;
+            max-width: 800px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            margin-bottom: 20px;
+            box-sizing: border-box;
+        }
+
+        .status-item {
+            text-align: center;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        /* Área do Jogo */
+        .conteudo-jogo {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            width: 100%;
+            max-width: 800px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            text-align: center;
+            box-sizing: border-box;
+        }
+
+        .fase-titulo {
+            color: #2e7d32;
+            margin-top: 0;
+        }
+
+        .descricao {
+            font-size: 18px;
+            line-height: 1.6;
+            margin-bottom: 30px;
+            min-height: 80px;
+        }
+
+        /* Botões de Decisão */
+        .botoes-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .btn-opcao {
+            background-color: #4eed6b;
+            background: linear-gradient(135deg, #4caf50, #2e7d32);
+            color: white;
+            border: none;
+            padding: 15px 20px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            text-align: left;
+        }
+
+        .btn-opcao:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        .btn-reiniciar {
+            background: linear-gradient(135deg, #795548, #4e342e);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            font-size: 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            display: none;
+            margin: 20px auto 0 auto;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Simulador de Plantação de Café</h1>
+        <p>Agrinho 2026 — Agro Forte, Futuro Sustentável</p>
+    </header>
+
+    <div class="painel-status">
+        <div class="status-item" style="color: #2e7d32;">🌱 Sustentabilidade: <span id="sustentabilidade">50</span>%</div>
+        <div class="status-item" style="color: #e65100;">☕ Produção: <span id="producao">50</span>%</div>
+        <div class="status-item" style="color: #1565c0;">💰 Orçamento: R$ <span id="orcamento">10000</span></div>
+    </div>
+
+    <div class="conteudo-jogo">
+        <h2 id="fase-titulo" class="fase-titulo">Fase 1: Preparo do Solo e Sistema</h2>
+        <p id="descricao" class="descricao">Você acabou de herdar uma área para plantar café. Qual sistema de cultivo você irá adotar para iniciar sua jornada?</p>
+        
+        <div id="botoes" class="botoes-container">
+            <button class="btn-opcao" onclick="fazerEscolha(1)">Opção A: Cultivo a Pleno Sol (Tradicional, derruba árvores nativas para usar espaço máximo, uso de adubo químico pesado).</button>
+            <button class="btn-opcao" onclick="fazerEscolha(2)">Opção B: Sistema Sombreado / Agroflorestal (Mantém árvores nativas para sombra natural e usa adubação orgânica).</button>
+        </div>
+
+        <button id="btn-reiniciar" class="btn-reiniciar" onclick="reiniciarJogo()">Jogar Novamente</button>
+    </div>
+
+    <script>
+        /* Lógica do Jogo (JavaScript) */
+        
+        // Estado inicial do jogador
+        let sustentabilidade = 50;
+        let producao = 50;
+        let orcamento = 10000;
+        let faseAtual = 1;
+
+        // Elementos do HTML que serão atualizados pela lógica
+        const txtSustentabilidade = document.getElementById('sustentabilidade');
+        const txtProducao = document.getElementById('producao');
+        const txtOrcamento = document.getElementById('orcamento');
+        const txtTitulo = document.getElementById('fase-titulo');
+        const txtDescricao = document.getElementById('descricao');
+        const containerBotoes = document.getElementById('botoes');
+        const btnReiniciar = document.getElementById('btn-reiniciar');
+
+        // Atualiza os dados na tela
+        function atualizarPainel() {
+            txtSustentabilidade.innerText = sustentabilidade;
+            txtProducao.innerText = producao;
+            txtOrcamento.innerText = orcamento;
+        }
+
+        // Função principal que processa a escolha do usuário
+        function fazerEscolha(opcao) {
+            if (faseAtual === 1) {
+                if (opcao === 1) {
+                    sustentabilidade -= 20;
+                    producao += 25;
+                    orcamento -= 3000;
+                } else {
+                    sustentabilidade += 25;
+                    producao += 10;
+                    orcamento -= 4000;
+                }
+                atualizarPainel();
+                irParaFase2();
+            } else if (faseAtual === 2) {
+                if (opcao === 1) {
+                    sustentabilidade -= 25;
+                    producao += 15;
+                    orcamento -= 2000;
+                } else {
+                    sustentabilidade += 20;
+                    producao += 20; // Abelhas polinizam e ajudam a produção!
+                    orcamento -= 1500;
+                }
+                atualizarPainel();
+                mostrarResultadoFinal();
+            }
+        }
+
+        function irParaFase2() {
+            faseAtual = 2;
+            txtTitulo.innerText = "Fase 2: Controle de Pragas (A Broca-do-Café)";
+            txtDescricao.innerText = "Sua plantação cresceu, mas foi atacada pela praga da broca-do-café! Como você vai resolver esse problema para salvar a safra?";
+            
+            containerBotoes.innerHTML = `
+                <button class="btn-opcao" onclick="fazerEscolha(1)">Opção A: Pulverização Química Pesada (Elimina a praga rápido, mas mata polinizadores como as abelhas).</button>
+                <button class="btn-opcao" onclick="fazerEscolha(2)">Opção B: Manejo Integrado (MIP) (Usa armadilhas biológicas e preserva os inimigos naturais da praga).</button>
+            `;
+        }
+
+        function mostrarResultadoFinal() {
+            txtTitulo.innerText = "Resultado da sua Gestão";
+            containerBotoes.innerHTML = ""; // Some com os botões de escolha
+            btnReiniciar.style.display = "block"; // Mostra botão de reiniciar
+
+            // Condições de vitória e derrota baseadas no tema do equilíbrio
+            if (sustentabilidade <= 15) {
+                txtDescricao.innerHTML = "<strong>Fim de Jogo! ❌</strong><br>Sua produção até subiu, mas você esgotou os recursos naturais. O solo ficou infértil, a água secou e a fazenda quebrou devido ao colapso ambiental. Lembre-se: não há agro forte sem futuro sustentável!";
+            } else if (producao <= 40) {
+                txtDescricao.innerHTML = "<strong>Fim de Jogo! ❌</strong><br>Você preservou a natureza, mas sua produção foi muito baixa e faltou dinheiro para pagar as contas da fazenda. Para o futuro ser sustentável, o agro também precisa ser forte e viável economicamente!";
+            } else if (sustentabilidade >= 60 && producao >= 60) {
+                txtDescricao.innerHTML = "<strong>Parabéns! Você Venceu! 🏆🌱☕</strong><br>Excelente gestor! Você alcançou o equilíbrio perfeito. Sua fazenda é altamente produtiva e lucra muito, ao mesmo tempo que protege o meio ambiente, os polinizadores e conserva o solo para as próximas gerações. Esse é o futuro do Agro!";
+            } else {
+                txtDescricao.innerHTML = "<strong>Fazenda Regular! 👍</strong><br>Você conseguiu terminar o ano sem falir e sem destruir o ecossistema, mas ainda pode melhorar o equilíbrio para alcançar a máxima eficiência produtiva e ecológica. Tente novamente!";
+            }
+        }
+
+        function reiniciarJogo() {
+            sustentabilidade = 50;
+            producao = 50;
+            orcamento = 10000;
+            faseAtual = 1;
+            atualizarPainel();
+            btnReiniciar.style.display = "none";
+            
+            txtTitulo.innerText = "Fase 1: Preparo do Solo e Sistema";
+            txtDescricao.innerText = "Você acabou de herdar uma área para plantar café. Qual sistema de cultivo você irá adotar para iniciar sua jornada?";
+            containerBotoes.innerHTML = `
+                <button class="btn-opcao" onclick="fazerEscolha(1)">Opção A: Cultivo a Pleno Sol (Tradicional, derruba árvores nativas para usar espaço máximo, uso de adubo químico pesado).</button>
+                <button class="btn-opcao" onclick="fazeEscolha(2)">Opção B: Sistema Sombreado / Agroflorestal (Mantém árvores nativas para sombra natural e usa adubação orgânica).</button>
+            `;
+        }
+    </script>
+</body>
+</html>

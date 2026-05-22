@@ -1,0 +1,139 @@
+/* ==========================================================================
+   ESTILIZAÇÃO GERAL
+   ========================================================================== */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f4f1ea; /* Tom de areia claro, remetendo à terra */
+    color: #333333;
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Cabeçalho do Site */
+header {
+    text-align: center;
+    margin-bottom: 20px;
+    background-color: #3e2723; /* Marrom Café Escuro */
+    color: white;
+    padding: 20px;
+    border-radius: 10px;
+    width: 100%;
+    max-width: 800px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+header h1 {
+    margin: 0;
+    font-size: 26px;
+    letter-spacing: 0.5px;
+}
+
+header p {
+    margin: 5px 0 0 0;
+    opacity: 0.9;
+    font-size: 14px;
+}
+
+/* ==========================================================================
+   PAINEL DE STATUS (Indicadores de Sustentabilidade, Produção e Caixa)
+   ========================================================================== */
+.painel-status {
+    display: flex;
+    justify-content: space-around;
+    background-color: white;
+    padding: 15px;
+    border-radius: 10px;
+    width: 100%;
+    max-width: 800px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    margin-bottom: 20px;
+    box-sizing: border-box;
+}
+
+.status-item {
+    text-align: center;
+    font-weight: bold;
+    font-size: 18px;
+}
+
+/* ==========================================================================
+   ÁREA CENTRAL DO JOGO
+   ========================================================================== */
+.conteudo-jogo {
+    background-color: white;
+    padding: 30px;
+    border-radius: 10px;
+    width: 100%;
+    max-width: 800px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    text-align: center;
+    box-sizing: border-box;
+}
+
+.fase-titulo {
+    color: #2e7d32; /* Verde Sustentável */
+    margin-top: 0;
+    font-size: 22px;
+}
+
+.descricao {
+    font-size: 18px;
+    line-height: 1.6;
+    margin-bottom: 30px;
+    min-height: 80px;
+    color: #555555;
+}
+
+/* Container que segura os botões de escolha */
+.botoes-container {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/* ==========================================================================
+   BOTÕES E INTERATIVIDADE
+   ========================================================================== */
+/* Botões das Opções A e B */
+.btn-opcao {
+    background: linear-gradient(135deg, #4caf50, #2e7d32); /* Degradê verde */
+    color: white;
+    border: none;
+    padding: 18px 22px;
+    font-size: 16px;
+    font-weight: 600;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+    text-align: left;
+    line-height: 1.4;
+}
+
+/* Efeito de passar o mouse nos botões de opção */
+.btn-opcao:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 10px rgba(46, 125, 50, 0.3);
+    background: linear-gradient(135deg, #66bb6a, #388e3c);
+}
+
+/* Botão de Reiniciar o Jogo */
+.btn-reiniciar {
+    background: linear-gradient(135deg, #795548, #4e342e); /* Degradê marrom */
+    color: white;
+    border: none;
+    padding: 14px 30px;
+    font-size: 16px;
+    font-weight: bold;
+    border-radius: 6px;
+    cursor: pointer;
+    display: none; /* Começa escondido, aparece via JavaScript no final */
+    margin: 25px auto 0 auto;
+    transition: transform 0.2s;
+}
+
+.btn-reiniciar:hover {
+    transform: scale(1.05);
+}
